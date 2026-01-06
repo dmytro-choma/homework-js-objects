@@ -23,7 +23,7 @@ const auto = {
       const [key, value] = autoEntries[i];
 
       const li = document.createElement("li");
-      li.className = "flex justify-between border-b border-gray-200 dark:border-gray-700 pb-1";
+      li.className = "flex justify-between border-b border-gray-700 pb-1";
 
       li.innerHTML = `
         <span class="font-medium capitalize">${key}</span>
@@ -76,11 +76,11 @@ function showResult(message, type = "info") {
   resultDiv.classList.remove("hidden");
 
   if (type === "error") {
-    resultDiv.className = "p-4 rounded-md bg-red-50 dark:bg-red-900 text-red-900 dark:text-red-100 border border-red-200 dark:border-red-700";
+    resultDiv.className = "p-4 rounded-md bg-red-900 text-red-100 border border-red-700";
   } else if (type === "success") {
-    resultDiv.className = "p-4 rounded-md bg-green-50 dark:bg-green-900 text-green-900 dark:text-green-100 border border-green-200 dark:border-green-700";
+    resultDiv.className = "p-4 rounded-md bg-green-900 text-green-100 border border-green-700";
   } else {
-    resultDiv.className = "p-4 rounded-md bg-blue-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-blue-200 dark:border-gray-700";
+    resultDiv.className = "p-4 rounded-md bg-gray-800 text-gray-100 border border-gray-700";
   }
 }
 
@@ -193,11 +193,11 @@ function showTimeResult(message, type = "info") {
   resultDiv.classList.remove("hidden");
 
   if (type === "error") {
-    resultDiv.className = "p-4 rounded-md bg-red-50 dark:bg-red-900 text-red-900 dark:text-red-100 border border-red-200 dark:border-red-700 text-center";
+    resultDiv.className = "p-4 rounded-md bg-red-900 text-red-100 border border-red-700 text-center";
   } else if (type === "success") {
-    resultDiv.className = "p-4 rounded-md bg-green-50 dark:bg-green-900 text-green-900 dark:text-green-100 border border-green-200 dark:border-green-700 text-center";
+    resultDiv.className = "p-4 rounded-md bg-green-900 text-green-100 border border-green-700 text-center";
   } else {
-    resultDiv.className = "p-4 rounded-md bg-blue-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-blue-200 dark:border-gray-700 text-center";
+    resultDiv.className = "p-4 rounded-md bg-gray-800 text-gray-100 border border-gray-700 text-center";
   }
 }
 
