@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objects</title>
+  <script src="script.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+
+  <div class="max-w-screen-lg mx-auto mt-10">
+
+    <div class="flex justify-center border-b border-gray-200">
+      <button class="tab-btn px-4 py-2 text-sm font-medium border-b-2 border-blue-500 text-blue-600" data-tab="tab1">
+        Minimum
+      </button>
+
+      <button class="tab-btn px-4 py-2 text-sm font-medium text-gray-500 hover:text-blue-600" data-tab="tab2">
+        Norma
+      </button>
+
+      <button class="tab-btn px-4 py-2 text-sm font-medium text-gray-500 hover:text-blue-600" data-tab="tab3">
+        Maximum
+      </button>
+    </div>
+
+    <div class="mt-4">
+      <!-- Begin Minimum Content -->
+      <div id="tab1" class="tab-content">
+        <div class="space-y-6">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+            <img src="car.jpg" alt="Preview"
+              class="w-full rounded-lg shadow-md object-cover border border-gray-200 dark:border-gray-700" />
+
+            <ul id="auto-info" class="space-y-2 text-gray-700 dark:text-blue-700">
+            </ul>
+
+          </div>
+
+          <div class="flex flex-col md:flex-row gap-3 items-stretch">
+
+            <input id="min-input" type="text" placeholder="Enter value..."
+              class="flex-1 px-4 py-2 rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+            <div class="flex gap-2">
+              <button id="add-driver"
+                class="px-4 py-2 rounded-md bg-gray-700 text-gray-200 hover:bg-gray-600 transition">
+                Add driver's name
+              </button>
+              <button id="check-driver"
+                class="px-4 py-2 rounded-md bg-gray-700 text-gray-200 hover:bg-gray-600 transition">
+                Check driver's name
+              </button>
+              <button id="calculate-trip"
+                class="px-4 py-2 rounded-md bg-gray-700 text-gray-200 hover:bg-gray-600 transition">
+                Calculate trip time & fuel
+              </button>
+            </div>
+          </div>
+
+          <div id="result"
+            class="p-4 rounded-md bg-blue-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-blue-200 dark:border-gray-700 hidden">
+          </div>
+
+        </div>
+      </div>
+      <!-- End Minimum Content -->
+
+      <!-- Begin Norma Content -->
+      <div id="tab2" class="tab-content hidden">
+        <div class="space-y-6">
+
+          <div class="flex justify-center">
+            <div
+              class="text-6xl font-bold text-gray-800 dark:text-gray-100 font-mono bg-gray-100 dark:bg-gray-800 px-8 py-6 rounded-lg border-2 border-gray-300 dark:border-gray-600 shadow-lg">
+              <span id="clock-display">00:00:00</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 items-center">
+            <input id="time-input" type="number" placeholder="Enter value..."
+              class="w-64 px-4 py-2 rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+            <div class="flex gap-3">
+              <button id="add-sec" class="px-6 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition">
+                Add Seconds
+              </button>
+
+              <button id="add-min" class="px-6 py-2 rounded-md bg-green-600 text-white hover:bg-green-700 transition">
+                Add Minutes
+              </button>
+
+              <button id="add-hours"
+                class="px-6 py-2 rounded-md bg-purple-600 text-white hover:bg-purple-700 transition">
+                Add Hours
+              </button>
+            </div>
+          </div>
+
+          <div id="time-result"
+            class="p-4 rounded-md bg-blue-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-blue-200 dark:border-gray-700 hidden text-center">
+          </div>
+
+        </div>
+      </div>
+      <!-- End Norma Content -->
+
+      <!-- Begin Maximum Content -->
+      <div id="tab3" class="tab-content hidden">
+        <div class="space-y-6">
+
+          <div class="flex items-center justify-center gap-6 flex-wrap">
+
+            <div class="flex flex-col items-center">
+              <input id="num1" type="number" placeholder="Numerator"
+                class="w-48 px-4 py-8 text-center text-2xl rounded-md border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <div class="w-full h-1 bg-gray-400 dark:bg-gray-600 my-2"></div>
+              <input id="denom1" type="number" placeholder="Denominator"
+                class="w-48 px-4 py-8 text-center text-2xl rounded-md border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <button id="add-frac"
+                class="px-3 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition font-bold text-xl">
+                +
+              </button>
+              <button id="sub-frac"
+                class="px-3 py-2 rounded-md bg-green-600 text-white hover:bg-green-700 transition font-bold text-xl">
+                −
+              </button>
+              <button id="mul-frac"
+                class="px-3 py-2 rounded-md bg-purple-600 text-white hover:bg-purple-700 transition font-bold text-xl">
+                ×
+              </button>
+              <button id="div-frac"
+                class="px-3 py-2 rounded-md bg-orange-600 text-white hover:bg-orange-700 transition font-bold text-xl">
+                ÷
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center">
+              <input id="num2" type="number" placeholder="Numerator"
+                class="w-48 px-4 py-8 text-center text-2xl rounded-md border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <div class="w-full h-1 bg-gray-400 dark:bg-gray-600 my-2"></div>
+              <input id="denom2" type="number" placeholder="Denominator"
+                class="w-48 px-4 py-8 text-center text-2xl rounded-md border-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div class="text-6xl font-bold text-gray-700 dark:text-gray-300">
+              =
+            </div>
+
+            <div
+              class="flex flex-col items-center bg-blue-50 dark:bg-gray-800 px-8 py-8 rounded-lg border-2 border-blue-300 dark:border-gray-600">
+              <div id="result-num" class="text-5xl font-bold text-gray-900 dark:text-gray-100">
+                0
+              </div>
+              <div class="w-full h-1 bg-gray-600 dark:bg-gray-400 my-2"></div>
+              <div id="result-denom" class="text-5xl font-bold text-gray-900 dark:text-gray-100">
+                0
+              </div>
+            </div>
+
+          </div>
+
+          <div id="frac-result"
+            class="p-4 rounded-md bg-blue-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-blue-200 dark:border-gray-700 hidden text-center">
+          </div>
+        </div>
+      </div>
+      <!-- End Maximum Content -->
+    </div>
+  </div>
+
+</body>
+
+</html>
